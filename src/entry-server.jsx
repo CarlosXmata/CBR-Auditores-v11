@@ -3,4 +3,6 @@
 import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 
+export { absoluteUrl, allIndexablePaths, metaFor, NOT_FOUND } from './seo.js'
+
 export const render = path => renderToString(<App initialPath={path} />)

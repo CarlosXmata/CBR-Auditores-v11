@@ -1,0 +1,142 @@
+{
+  "settings": { "content": { "merge": true } },
+  "content": [
+    {
+      "name": "noticias",
+      "label": "Noticias",
+      "type": "collection",
+      "path": "src/content/noticias",
+      "format": "json",
+      "filename": "{primary}.json",
+      "operations": { "create": true, "rename": false, "delete": false },
+      "view": {
+        "primary": "title",
+        "fields": ["title", "category", "publishedAt", "publicado"],
+        "sort": ["publishedAt", "title"],
+        "search": ["title", "category"],
+        "default": { "sort": "publishedAt", "order": "desc" }
+      },
+      "fields": [
+        {
+          "name": "publicado",
+          "label": "Publicar en la web",
+          "type": "boolean",
+          "default": false,
+          "description": "Apagado es un borrador. Enciéndalo solo cuando haya comprobado la fuente. Para retirar una noticia, apáguelo."
+        },
+        {
+          "name": "type",
+          "label": "Tipo",
+          "type": "select",
+          "required": true,
+          "default": "noticia",
+          "options": {
+            "values": [
+              { "value": "noticia", "label": "Noticia con fecha" },
+              { "value": "recurso", "label": "Recurso permanente (sin fecha)" }
+            ]
+          }
+        },
+        {
+          "name": "title",
+          "label": "Título",
+          "type": "string",
+          "required": true,
+          "description": "Redactado por la firma, fiel a la fuente. El primer título define la dirección de la página; cambiarlo después no la cambia."
+        },
+        {
+          "name": "seoTitle",
+          "label": "Título corto para Google",
+          "type": "string",
+          "required": true,
+          "options": { "maxlength": 44 },
+          "description": "Máximo 44 caracteres."
+        },
+        {
+          "name": "excerpt",
+          "label": "Frase resumen",
+          "type": "text",
+          "required": true,
+          "description": "Una frase. Se muestra bajo el título."
+        },
+        {
+          "name": "seoDescription",
+          "label": "Descripción para Google",
+          "type": "text",
+          "required": true,
+          "options": { "maxlength": 160 },
+          "description": "Máximo 160 caracteres. Puede ser la frase resumen si cabe."
+        },
+        {
+          "name": "summary",
+          "label": "Resumen",
+          "type": "text",
+          "required": true,
+          "list": { "min": 1, "max": 3 },
+          "description": "De 1 a 3 párrafos, uno por casilla, con palabras propias. No copie la fuente."
+        },
+        {
+          "name": "relevance",
+          "label": "Por qué importa a las empresas",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "cbrNote",
+          "label": "Cómo puede orientar CBR (opcional)",
+          "type": "text",
+          "description": "Trato de usted y sin prometer resultados."
+        },
+        {
+          "name": "category",
+          "label": "Categoría",
+          "type": "select",
+          "required": true,
+          "options": { "values": ["DGII", "TSS", "Fiscal", "Regulatorio", "Prevención LA/FT"] }
+        },
+        {
+          "name": "sourceName",
+          "label": "Organismo que publicó la fuente",
+          "type": "string",
+          "required": true,
+          "description": "Nombre completo, por ejemplo: Dirección General de Impuestos Internos (DGII)."
+        },
+        {
+          "name": "sourceUrl",
+          "label": "Enlace a la fuente oficial",
+          "type": "string",
+          "required": true,
+          "pattern": {
+            "regex": "^https://[^\\s/]+\\.[^\\s/]+(/\\S*)?$",
+            "message": "Pegue el enlace completo, que empiece por https:// y no tenga espacios."
+          },
+          "description": "La publicación concreta, no la portada del sitio. Ábralo antes de guardar."
+        },
+        {
+          "name": "publishedAt",
+          "label": "Fecha de la publicación oficial",
+          "type": "date",
+          "default": "",
+          "options": { "format": "yyyy-MM-dd" },
+          "description": "Obligatoria si es una noticia con fecha: la que muestra la fuente. No puede ser futura. Déjela vacía en un recurso."
+        },
+        {
+          "name": "verifiedAt",
+          "label": "Fecha en que comprobó el enlace",
+          "type": "date",
+          "required": true,
+          "default": "",
+          "options": { "format": "yyyy-MM-dd" },
+          "description": "El día en que abrió el enlace y comparó el contenido. Actualícela si cambia el enlace. No puede ser futura."
+        },
+        {
+          "name": "orden",
+          "label": "Orden (solo recursos, opcional)",
+          "type": "number",
+          "options": { "min": 1 },
+          "description": "1 aparece primero. Vacío: al final."
+        }
+      ]
+    }
+  ]
+}

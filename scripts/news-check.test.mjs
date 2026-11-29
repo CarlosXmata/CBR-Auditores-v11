@@ -1,6 +1,10 @@
 // Pruebas mínimas del verificador de noticias: npm test
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { publishedEntries, readEntries, slugFrom } from './news-data.mjs'
 import { buildReport, checkData, classify, isValidHttpsUrl } from './news-check.mjs'
 
 const valid = {
@@ -70,4 +74,77 @@ test('classify: 404 y 410 siguen siendo roto', () => {
 test('classify: 2xx es ok y 5xx es error-servidor', () => {
   for (const status of [200, 204, 299]) assert.equal(classify(status), 'ok', `código ${status}`)
   for (const status of [500, 502, 503, 599]) assert.equal(classify(status), 'error-servidor', `código ${status}`)
+})
+
+// Carpeta temporal con un archivo .json por entrada.
+function withEntries(files, run) {
+  const dir = mkdtempSync(join(tmpdir(), 'noticias-'))
+  try {
+    for (const [name, content] of Object.entries(files)) writeFileSync(join(dir, name), typeof content === 'string' ? content : JSON.stringify(content))
+    return run(dir)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+test('el nombre del archivo es el slug y los borradores no se publican, aunque estén incompletos', () => {
+  const { slug, ...data } = valid
+  withEntries({
+    'una.json': { ...data, publicado: true, slug: 'otro-slug' },
+    'borrador.json': { publicado: false },
+  }, dir => {
+    const published = publishedEntries(readEntries(dir))
+    assert.deepEqual(published.map(item => item.slug), ['una'])
+    assert.deepEqual(checkData(published, {}).errors, [])
+  })
+})
+
+test('orden de la web: noticias recientes primero y recursos según «orden»', () => {
+  const entry = (slug, extra) => ({ slug, publicado: true, ...extra })
+  const sorted = publishedEntries([
+    entry('r-sin-orden', { type: 'recurso' }),
+    entry('r-vacio', { type: 'recurso', orden: '' }),
+    entry('r-2', { type: 'recurso', orden: 2 }),
+    entry('vieja', { type: 'noticia', publishedAt: '2026-10-01' }),
+    entry('r-1', { type: 'recurso', orden: 1 }),
+    entry('nueva', { type: 'noticia', publishedAt: '2026-11-01' }),
+  ])
+  assert.deepEqual(sorted.map(item => item.slug), ['nueva', 'vieja', 'r-1', 'r-2', 'r-sin-orden', 'r-vacio'])
+})
+
+test('readEntries detiene la publicación con JSON roto o «publicado» que no es true ni false', () => {
+  withEntries({ 'rota.json': '{' }, dir => assert.throws(() => readEntries(dir), /rota\.json.*JSON/))
+  for (const publicado of ['true', 1, undefined]) {
+    withEntries({ 'mala.json': { publicado } }, dir => assert.throws(() => readEntries(dir), /true o false/))
+  }
+})
+
+test('slugFrom limpia tildes y signos y no cambia un slug ya válido', () => {
+  assert.equal(slugFrom('Facturación «E»: ¿qué cambia el próximo año?'), 'facturacion-e-que-cambia-el-proximo-ano')
+  assert.equal(slugFrom('ley-155-17-marco-prevencion-laft'), 'ley-155-17-marco-prevencion-laft')
+  withEntries({ 'Año.json': { publicado: true }, 'ano.json': { publicado: true } }, dir => {
+    assert.ok(checkData(readEntries(dir), {}).errors.some(e => e.includes('slug repetido')))
+  })
+})
+
+// .pages.yml está escrito como JSON (que también es YAML) para poder comprobarlo sin dependencias.
+test('el formulario del panel declara todos los campos y admite las noticias actuales', () => {
+  const form = JSON.parse(readFileSync(new URL('../.pages.yml', import.meta.url), 'utf8'))
+  const fields = new Map(form.content[0].fields.map(field => [field.name, field]))
+  for (const { slug, ...entry } of readEntries()) {
+    for (const key of Object.keys(entry)) assert.ok(fields.has(key), `${slug}: falta «${key}» en el formulario`)
+    for (const [name, field] of fields) {
+      const value = entry[name]
+      if (field.required) assert.ok(value?.length, `${slug}: el formulario exige «${name}»`)
+      if (!value) continue
+      if (field.options?.maxlength) assert.ok(value.length <= field.options.maxlength, `${slug}: «${name}» es demasiado largo`)
+      if (field.pattern) assert.match(value, new RegExp(field.pattern.regex), `${slug}: «${name}»`)
+      if (field.type === 'select') assert.ok(field.options.values.some(option => (option.value ?? option) === value), `${slug}: «${value}» no está en «${name}»`)
+      if (field.list) assert.ok(value.length <= field.list.max, `${slug}: demasiados elementos en «${name}»`)
+    }
+  }
+  // El límite del título corto sale de la regla de 60 caracteres de checkData.
+  const title = 'x'.repeat(fields.get('seoTitle').options.maxlength)
+  assert.deepEqual(checkData([{ ...valid, seoTitle: title }], {}).errors, [])
+  assert.equal(checkData([{ ...valid, seoTitle: title + 'x' }], {}).errors.length, 1)
 })

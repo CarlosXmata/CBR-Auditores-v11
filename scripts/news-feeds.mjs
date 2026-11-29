@@ -10,7 +10,7 @@
 // La Superintendencia de Bancos y el Banco Central no ofrecen RSS: se revisan en su web.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { news } from '../src/content/news.js'
+import { readEntries } from './news-data.mjs'
 
 const TIMEOUT_MS = 20000
 const USER_AGENT = 'Mozilla/5.0 (compatible; feed-reader/1.0)'
@@ -80,7 +80,7 @@ function isoDay(pubDate) {
   return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10)
 }
 
-const known = new Set(news.map(item => decodeURI(item.sourceUrl).toLowerCase()))
+const known = new Set(readEntries().map(item => decodeURI(item.sourceUrl ?? '').toLowerCase()))
 const isKnown = link => {
   try { return known.has(decodeURI(link).toLowerCase()) } catch { return false }
 }
@@ -117,7 +117,7 @@ async function main() {
   }
 
   const lines = ['# Candidatos editoriales', '', `Generado: ${new Date().toISOString()}`, '']
-  lines.push('Lista de trabajo, no contenido publicado. Antes de incluir una entrada en `src/content/news.js`:', '')
+  lines.push('Lista de trabajo, no contenido publicado. Antes de publicar una entrada en `src/content/noticias/`:', '')
   lines.push('1. Abrir el enlace oficial y leer la publicación completa.', '2. Redactar título, resumen y relevancia propios (sin copiar el texto).', '3. Registrar la fecha de publicación oficial y la fecha de verificación.', '4. Ejecutar `npm run news:check` y `npm run build`.', '')
   sections.forEach(({ feed, items, error }) => {
     lines.push(`## ${feed.name}`, '')

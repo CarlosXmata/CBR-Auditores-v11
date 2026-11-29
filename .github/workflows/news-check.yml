@@ -1,5 +1,5 @@
 # Verificación semanal del Centro de Actualizaciones Profesionales.
-# Revisa los datos de src/content/news.js y que los enlaces oficiales sigan respondiendo.
+# Revisa las noticias publicadas de src/content/noticias/ y que los enlaces oficiales sigan respondiendo.
 # Solo informa: no modifica contenido, no abre cambios, no hace commit y no despliega.
 # El resumen aparece en la ejecución (Summary) y el informe completo queda como artefacto.
 name: Verificación de noticias

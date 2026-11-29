@@ -1,12 +1,12 @@
 // Prerenderizado. Se ejecuta después de `vite build` y `vite build --ssr` (ver package.json).
 // Para cada ruta indexable escribe un HTML con el contenido de la página ya dibujado
 // (React lo hidrata en el navegador) y su <title>, description, canonical, Open Graph y Twitter propios,
-// y genera dist/sitemap.xml a partir de las mismas rutas. Fuente: src/seo.js.
+// y genera dist/sitemap.xml a partir de las mismas rutas. Fuente: src/seo.js (vía src/entry-server.jsx).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { absoluteUrl, allIndexablePaths, metaFor, NOT_FOUND } from '../src/seo.js'
-import { render as renderPage } from '../dist-server/entry-server.js'
+// Todo sale del paquete compilado: las noticias solo se pueden cargar a través de Vite.
+import { absoluteUrl, allIndexablePaths, metaFor, NOT_FOUND, render as renderPage } from '../dist-server/entry-server.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')

@@ -15,11 +15,16 @@ Las noticias se ordenan de la más reciente a la más antigua. En Inicio aparece
 
 ## Dónde se edita
 
-Todo vive en `src/content/news.js`, en la lista `export const news = [ … ]`. Cada objeto genera su página `/noticias/<slug>`, sus metadatos (título, descripción, Open Graph) y su entrada en `sitemap.xml` durante `npm run build`.
+Cada publicación es un archivo `.json` en `src/content/noticias/`. El nombre del archivo, sin `.json`, es el **slug**: define la dirección `/noticias/<slug>`. Cada publicación genera su página, sus metadatos (título, descripción, Open Graph) y su entrada en `sitemap.xml` durante `npm run build`.
+
+**Borradores.** Con `"publicado": false` la entrada no aparece en la web, ni en el sitemap, ni en el JavaScript que descarga el visitante, y no se comprueba. El repositorio es público: el texto de un borrador subido a GitHub puede leerse allí.
+
+**Comprobación al compilar.** Si una entrada con `"publicado": true` tiene errores (falta un dato, una fecha está mal escrita o es futura, el enlace no es `https://` o el texto para buscadores es demasiado largo), `npm run build` falla y dice cuál es. El alojamiento conserva la versión anterior, y **ningún cambio posterior se publica hasta corregirla**. No se comprueba al compilar que el enlace responda: eso lo hace `npm run news:check`.
 
 | Campo | Obligatorio | Contenido |
 | --- | --- | --- |
-| `slug` | Sí | Minúsculas, números y guiones. Define la URL. No se cambia una vez publicado. |
+| Nombre del archivo | Sí | El slug: minúsculas, números y guiones. No se cambia una vez publicado. |
+| `publicado` | Sí | `true` o `false`, sin comillas. |
 | `type` | Sí | `'noticia'` o `'recurso'`. |
 | `title` | Sí | Titular propio, fiel a la fuente. |
 | `excerpt` | Sí | Una frase para listados y buscadores. |
@@ -33,27 +38,28 @@ Todo vive en `src/content/news.js`, en la lista `export const news = [ … ]`. C
 | `sourceUrl` | Sí | Enlace `https://` a la publicación original, no a una portada general. |
 | `publishedAt` | En `noticia` | Fecha oficial en formato `AAAA-MM-DD`. |
 | `verifiedAt` | Sí | Fecha en que una persona abrió el enlace y comprobó el contenido (`AAAA-MM-DD`). |
+| `orden` | Solo en `recurso` | Posición entre los recursos (1, 2, 3…). Sin él van al final. |
 
-Plantilla:
+Plantilla (por ejemplo, `src/content/noticias/dgii-ejemplo-de-slug.json`):
 
-```js
+```json
 {
-  slug: 'dgii-ejemplo-de-slug',
-  type: 'noticia',
-  title: 'Titular propio y fiel a la fuente',
-  excerpt: 'Una frase que resume la publicación.',
-  summary: [
-    'Primer párrafo con palabras propias: qué se anunció, quién y desde cuándo.',
-    'Segundo párrafo opcional con el detalle que afecta a las empresas.',
+  "publicado": false,
+  "type": "noticia",
+  "title": "Titular propio y fiel a la fuente",
+  "excerpt": "Una frase que resume la publicación.",
+  "summary": [
+    "Primer párrafo con palabras propias: qué se anunció, quién y desde cuándo.",
+    "Segundo párrafo opcional con el detalle que afecta a las empresas."
   ],
-  relevance: 'Qué debe revisar o decidir una empresa a partir de esto.',
-  cbrNote: 'Si su empresa tiene dudas sobre este tema, puede consultarnos.',
-  category: 'DGII',
-  sourceName: 'Dirección General de Impuestos Internos (DGII)',
-  sourceUrl: 'https://dgii.gov.do/noticias/Paginas/…',
-  publishedAt: 'AAAA-MM-DD',
-  verifiedAt: 'AAAA-MM-DD',
-},
+  "relevance": "Qué debe revisar o decidir una empresa a partir de esto.",
+  "cbrNote": "Si su empresa tiene dudas sobre este tema, puede consultarnos.",
+  "category": "DGII",
+  "sourceName": "Dirección General de Impuestos Internos (DGII)",
+  "sourceUrl": "https://dgii.gov.do/noticias/Paginas/…",
+  "publishedAt": "AAAA-MM-DD",
+  "verifiedAt": "AAAA-MM-DD"
+}
 ```
 
 ## Fuentes
@@ -76,8 +82,8 @@ Una rutina que cabe en una hora a la semana:
 2. **Lunes o martes**: ejecutar `npm run news:feeds` y abrir `news-report/candidatos.md`. Es una lista de trabajo, no contenido publicable.
 3. **Elegir** una o dos entradas con impacto real para empresas: plazos, obligaciones, cambios de formularios, sanciones, regulación de Sujetos Obligados. Descartar actos protocolares, premios o eventos.
 4. **Redactar** cada entrada con la plantilla y la lista de verificación.
-5. **Comprobar** con `npm run news:check` y `npm run build`, y revisar la ficha en `npm run preview`.
-6. **Publicar** siguiendo el flujo de Git del proyecto (rama, revisión y autorización antes de subir a `main`; Vercel publica al recibir el cambio).
+5. **Comprobar** con `"publicado": true` en una rama: `npm run news:check` y `npm run build`, y revisar la ficha en `npm run preview`.
+6. **Publicar** siguiendo el flujo de Git del proyecto (rama, revisión y autorización antes de subir a `main`; el alojamiento publica al recibir el cambio).
 
 ## Lista de verificación antes de publicar
 
@@ -92,7 +98,7 @@ Una rutina que cabe en una hora a la semana:
 
 ## Verificación automática
 
-`npm run news:check` revisa los datos de `src/content/news.js` y los enlaces oficiales (fuentes de las publicaciones y de la página Ley 155-17, definidas en `src/config/site.js`). Usa HEAD y, si hace falta, GET; sigue redirecciones; espera como máximo 15 s por enlace; consulta de uno en uno. Deja el informe en `news-report/news-check.md` y `.json` (carpeta ignorada por Git).
+`npm run news:check` revisa las publicaciones de `src/content/noticias/` (los borradores no) y los enlaces oficiales (fuentes de las publicaciones y de la página Ley 155-17, definidas en `src/config/site.js`). Usa HEAD y, si hace falta, GET; sigue redirecciones; espera como máximo 15 s por enlace; consulta de uno en uno. Deja el informe en `news-report/news-check.md` y `.json` (carpeta ignorada por Git).
 
 | Resultado | Qué significa | Qué hacer |
 | --- | --- | --- |
@@ -110,14 +116,16 @@ El flujo `.github/workflows/news-check.yml` ejecuta la verificación cada lunes 
 
 - Si la fuente cambia de dirección: actualizar `sourceUrl` y `verifiedAt`.
 - Si la fuente corrige su contenido: actualizar el resumen y `verifiedAt`.
-- Si la publicación oficial desaparece o queda sin efecto: retirar la entrada. Su URL pasará a mostrar la página 404 del sitio.
+- Si la publicación oficial desaparece o queda sin efecto: retirar la entrada (`"publicado": false`). Su URL pasará a mostrar la página 404 del sitio.
 - No se cambia el `slug` de una entrada publicada: rompe los enlaces que otros hayan compartido.
 
 ## Fase futura (propuesta, no implementada)
 
-Para que la clienta publique sin editar código, sin servicios de pago:
+Panel para que la firma publique sin editar código. Las noticias ya están en archivos de datos, con borrador y comprobación al compilar. Falta:
 
-- **CMS basado en Git** (por ejemplo Decap CMS o Pages CMS, de código abierto): un formulario web que edita estos mismos datos y guarda el cambio en GitHub. Requiere pasar las noticias a archivos de datos (un archivo por entrada), configurar el acceso con la cuenta de GitHub y, en Vercel, un pequeño servicio de autenticación gratuito.
+- **Pages CMS:** el formulario está preparado en `.pages.yml` y la guía para la firma, en `GUIA_PANEL_NOTICIAS.md`. Falta conectarlo, revisar los permisos que pida y probarlo: cómo nombra los archivos, qué guarda en los campos vacíos, si respeta los límites y si acepta este archivo escrito como JSON. La lectura de noticias ya limpia tildes y signos del nombre del archivo.
+- `.pages.yml` debe declarar todos los campos de las noticias (`npm test` lo comprueba). Si se añade uno, añadirlo también allí.
+- **Errores visibles:** comprobar qué ve quien publica cuando la compilación falla, y quién recibe el aviso.
 - **Requisitos antes de decidir**: quién publica, quién revisa, si cada publicación pasa por una vista previa antes de salir y cómo se conserva la verificación de enlaces.
 
 Esta fase necesita aprobación expresa antes de empezar.

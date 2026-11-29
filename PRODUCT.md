@@ -54,7 +54,7 @@ Lo que distingue a CBR, confirmado por el responsable del proyecto:
 ## Capabilities and Constraints
 
 - **Stack**: SPA en React 18 + Vite.
-  - Interfaz en `src/App.jsx`, estilos en `src/styles.css`, noticias en `src/content/news.js` y metadatos por ruta en `src/seo.js`.
+  - Interfaz en `src/App.jsx`, estilos en `src/styles.css`, noticias en `src/content/noticias/` y metadatos por ruta en `src/seo.js`.
   - Router propio por `pathname`.
   - La salida de build va a `dist`. La web se aloja en Cloudflare Pages desde el 29/11/2026 (ver `LISTA_PUBLICACION.md` y `HOSTING_CLOUDFLARE_PAGES.md`). Vercel conserva una copia hasta que se apague.
 - **Dominio oficial**: `cbrauditores.com`.

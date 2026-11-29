@@ -17,7 +17,7 @@ Para trabajo de diseño se usa la skill **Impeccable** (`/impeccable …`), que 
 ## Stack
 
 - React 18 + Vite, sin framework de estilos.
-- Interfaz en `src/App.jsx`, estilos globales en `src/styles.css`, noticias en `src/content/news.js` y metadatos SEO por ruta en `src/seo.js`. El router es propio y funciona por `window.location.pathname`.
+- Interfaz en `src/App.jsx`, estilos globales en `src/styles.css`, noticias en `src/content/noticias/` (un `.json` por publicación; `publicado: false` es borrador; ver `MANTENIMIENTO_NOTICIAS.md`) y metadatos SEO por ruta en `src/seo.js`. El router es propio y funciona por `window.location.pathname`.
 - Comandos:
   - `npm run dev`: desarrollo.
   - `npm run build`: compila con Vite, compila `src/entry-server.jsx` para Node (`vite build --ssr`, salida en `dist-server/`) y ejecuta `scripts/prerender.mjs`, que escribe un HTML por ruta con el contenido de la página ya dibujado (React lo hidrata en el navegador) y su title, description, canonical y Open Graph propios, `404.html` y `sitemap.xml`. Nada que se dibuje puede leer `window` o `document` fuera de efectos o eventos.

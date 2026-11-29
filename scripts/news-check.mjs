@@ -4,7 +4,7 @@
 //   npm run news:check -- --out <dir>  otra carpeta para el informe
 //
 // Qué revisa:
-//   1. Los datos de src/content/news.js: campos obligatorios, fechas ISO, slugs únicos, tipo de publicación,
+//   1. Las noticias publicadas de src/content/noticias/ (los borradores no): campos obligatorios, fechas ISO, tipo,
 //      antigüedad de la última verificación manual (verifiedAt) y largo del título (60) y la descripción (160) para buscadores.
 //   2. Cada enlace oficial (sourceUrl de las publicaciones y LAW_SOURCES de src/config/site.js):
 //      HEAD y, si el servidor no lo admite o falla, GET; sigue redirecciones; tiempo límite por petición.
@@ -23,8 +23,10 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { news } from '../src/content/news.js'
+import { publishedEntries, readEntries } from './news-data.mjs'
 import { LAW_SOURCES } from '../src/config/site.js'
+
+const news = publishedEntries(readEntries())
 
 const TIMEOUT_MS = 15000
 const PAUSE_SAME_HOST_MS = 800
@@ -213,7 +215,7 @@ function toMarkdown(report) {
   lines.push('# Verificación del Centro de Actualizaciones', '')
   lines.push(`Fecha: ${report.checkedAt}`, '')
   lines.push(`Resultado: **${report.ok ? 'sin problemas que bloqueen' : 'hay problemas que revisar'}**`, '')
-  lines.push('## Datos de `src/content/news.js`', '')
+  lines.push('## Datos de `src/content/noticias/`', '')
   lines.push(`${report.data.items} publicaciones (${report.data.noticias} noticias, ${report.data.recursos} recursos permanentes).`, '')
   if (report.data.errors.length) lines.push('Errores:', '', ...report.data.errors.map(e => `- ${e}`), '')
   if (report.data.warnings.length) lines.push('Avisos:', '', ...report.data.warnings.map(w => `- ${w}`), '')
