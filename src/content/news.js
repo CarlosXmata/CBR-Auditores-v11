@@ -52,9 +52,9 @@ export const news = [
     cbrNote: 'Podemos orientarle sobre las obligaciones fiscales de su empresa en este proceso.',
     category: 'DGII',
     sourceName: 'Dirección General de Impuestos Internos (DGII)',
-    sourceUrl: 'https://dgii.gov.do/noticias/Paginas/DGII-reitera-emision-facturas-electronicas-tipo-E.aspx',
+    sourceUrl: 'https://dgii.gov.do/publicacionesOficiales/avisosInformativos/Documents/2026/17-26.pdf',
     publishedAt: '2026-10-26',
-    verifiedAt: '2026-11-17',
+    verifiedAt: '2026-11-29',
   },
   {
     slug: 'seguimiento-obligaciones-tss-empleadores',
