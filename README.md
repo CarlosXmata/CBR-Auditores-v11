@@ -42,12 +42,9 @@ La carpeta de salida es:
 dist
 ```
 
-## Deploy en Vercel
+## Publicación
 
-- Framework Preset: Vite
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Install Command: `npm install`
+Cloudflare Pages publica cada cambio de `main`. Comando `npm run build`, carpeta `dist` y `NODE_VERSION=24.11.0`. Los detalles están en `HOSTING_CLOUDFLARE_PAGES.md`.
 
 ## Secciones
 

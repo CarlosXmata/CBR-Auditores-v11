@@ -56,12 +56,12 @@ Lo que distingue a CBR, confirmado por el responsable del proyecto:
 - **Stack**: SPA en React 18 + Vite.
   - Interfaz en `src/App.jsx`, estilos en `src/styles.css`, noticias en `src/content/news.js` y metadatos por ruta en `src/seo.js`.
   - Router propio por `pathname`.
-  - Despliegue en Vercel; la salida de build va a `dist`.
+  - La salida de build va a `dist`. La web se aloja en Cloudflare Pages desde el 29/11/2026 (ver `LISTA_PUBLICACION.md` y `HOSTING_CLOUDFLARE_PAGES.md`). Vercel conserva una copia hasta que se apague.
 - **Dominio oficial**: `cbrauditores.com`.
-  - El DNS se administra desde Squarespace.
-  - El correo del dominio lo gestiona Google Workspace.
+  - Registrado en Squarespace, donde **se queda el DNS** (decisión del 28/11/2026): `www` es un CNAME hacia Cloudflare Pages y no se cambiaron los servidores de nombres.
+  - El correo del dominio está configurado en Google (MX, SPF y DKIM, 28/11/2026). Esos registros no se tocan. DNSSEC se mantiene activado.
   - **Confirmado (20/11/2026)**: el correo público definitivo es `info.cbrauditores@gmail.com`, que también recibe el formulario (FormSubmit).
-  - Dominio canónico: `www.cbrauditores.com`. El `sitemap.xml` y el HTML con metadatos de cada ruta se generan en cada build; `vercel.json` redirige `cbrauditores.com` a `www`.
+  - Dominio canónico: `www.cbrauditores.com`. El `sitemap.xml` y el HTML con metadatos de cada ruta se generan en cada build. `cbrauditores.com` llega a `www` mediante la redirección de dominio de Squarespace.
 - **Navegación principal aprobada**: Inicio, Servicios, Nosotros y Contacto.
   - No se modifica sin autorización.
   - La Ley 155-17, Noticias y el Aviso de privacidad son apartados secundarios: se llega a ellos desde el pie de página y desde enlaces internos.

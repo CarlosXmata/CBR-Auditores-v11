@@ -29,12 +29,14 @@ Se completa la idea de noticias como un centro de curaduría profesional:
 - `/ley-155-17`
 - `/aviso-privacidad`
 
-## Vercel
-- Framework Preset: Vite
-- Install Command: npm install
-- Build Command: npm run build
-- Output Directory: dist
-- Root Directory: ./
+## Publicación en Cloudflare Pages
+- Framework preset: Vite
+- Build command: npm run build
+- Build output directory: dist
+- Root directory: vacío
+- NODE_VERSION: 24.11.0
+
+La configuración completa está en `HOSTING_CLOUDFLARE_PAGES.md`.
 
 ## Nota
 Dominio canónico: `www.cbrauditores.com`. El sitemap se genera en cada build (`scripts/prerender.mjs`).
