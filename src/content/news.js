@@ -33,9 +33,9 @@ export const news = [
     cbrNote: 'Si su empresa tiene dudas sobre su incorporación a la Facturación Electrónica, puede consultarnos.',
     category: 'DGII',
     sourceName: 'Dirección General de Impuestos Internos (DGII)',
-    sourceUrl: 'https://dgii.gov.do/noticias/Paginas/DGII-mantendra-acompa%C3%B1amiento-para-Facturacion-Electronica-sin-aplicar-momento-multas-ni-bloqueos.aspx',
+    sourceUrl: 'https://dgii.gov.do/noticias/Paginas/DGII-mantendra-acompa%C3%B1amiento-Facturacion-Electronica-sin-aplicar-multas-bloqueos.aspx',
     publishedAt: '2026-11-16',
-    verifiedAt: '2026-11-17',
+    verifiedAt: '2026-11-29',
   },
   {
     slug: 'dgii-facturas-electronicas-tipo-e-grandes-locales-medianos',
