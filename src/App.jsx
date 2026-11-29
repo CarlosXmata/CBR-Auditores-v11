@@ -475,7 +475,7 @@ function UpdateRow({ item }) {
 
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 const MIN_FILL_MS = 2500 // un envío más rápido que esto se trata como automatizado
-const SEND_TIMEOUT_MS = 15000
+const SEND_TIMEOUT_MS = 30000
 
 // Campo trampa: invisible para personas, rellenado por bots. FormSubmit descarta los envíos con _honey.
 function Honeypot() {
@@ -1037,8 +1037,8 @@ function ContactPage({ whatsappLink }) {
 
             {formStatus === 'error' && (
               <div className="form-alert" role="alert">
-                <strong>No se pudo enviar la solicitud.</strong>
-                Puede intentarlo de nuevo, <a href={whatsappLink} target="_blank" rel="noreferrer">escribirnos por WhatsApp</a> o <a href={fallbackMailto}>enviarla por correo</a> con los datos ya completados.
+                <strong>No pudimos confirmar el envío.</strong>
+                Es posible que su solicitud haya llegado. Para asegurarse, puede <a href={whatsappLink} target="_blank" rel="noreferrer">escribirnos por WhatsApp</a> o <a href={fallbackMailto}>enviarla por correo</a> con los datos ya completados.
               </div>
             )}
 
