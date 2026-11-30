@@ -1,5 +1,5 @@
 {
-  "publicado": false,
+  "publicado": true,
   "type": "noticia",
   "title": "PRUEBA del panel «año ñ»: no es una noticia real",
   "seoTitle": "PRUEBA: no es una noticia real",
@@ -12,6 +12,5 @@
   "category": "Regulatorio",
   "sourceName": "PRUEBA, no es una fuente real",
   "sourceUrl": "https://example.com/prueba-del-panel",
-  "publishedAt": "2026-11-29",
   "verifiedAt": "2026-11-29"
 }
