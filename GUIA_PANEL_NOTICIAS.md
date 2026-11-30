@@ -19,17 +19,21 @@
 5. Cuando haya revisado todo, encienda **Publicar en la web** y guarde. No hay vista previa: lea el texto dos veces.
 6. Espere unos minutos y **abra [la sección de Noticias](https://www.cbrauditores.com/noticias)**. Compruebe que aparece, ábrala y pruebe el botón «Consultar fuente oficial».
 
+**Después de guardar, recargue la página antes de volver a cambiar la misma noticia.** Si no, el botón de guardar puede quedar desactivado.
+
 **«Guardado» no significa publicado.** La noticia está publicada solo cuando la ve en la web.
 
 ## Corregir un enlace o un texto
 
 1. Abra la noticia en el panel.
-2. Cambie lo necesario. Si cambió el enlace o volvió a comprobarlo, actualice **Fecha en que comprobó el enlace**.
+2. Si acaba de guardarla, recargue la página. Cambie lo necesario. Si cambió el enlace o volvió a comprobarlo, actualice **Fecha en que comprobó el enlace**.
 3. Guarde y compruébelo en la web.
 
 ## Retirar una noticia
 
-Abra la noticia, apague **Publicar en la web** y guarde. No hace falta borrarla.
+Abra la noticia (si acaba de guardarla, recargue la página), apague **Publicar en la web** y guarde. No hace falta borrarla.
+
+Unos minutos después, **abra la dirección de esa noticia**: debe llevarle a la sección de Noticias. Si todavía muestra la noticia, pida ayuda.
 
 El sitio guarda sus archivos en un repositorio público: el texto de un borrador no aparece en la web, pero no es secreto.
 

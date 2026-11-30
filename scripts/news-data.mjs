@@ -32,3 +32,10 @@ export const publishedEntries = entries => entries
   .sort((a, b) => rank(a) - rank(b)
     || (rank(a) === 0 ? String(b.publishedAt).localeCompare(String(a.publishedAt)) : position(a) - position(b))
     || a.slug.localeCompare(b.slug))
+
+// Cloudflare Pages puede seguir sirviendo hasta una semana una página que ya no existe; sus redirecciones
+// se aplican siempre. Por eso cada noticia no publicada redirige a /noticias. 302: puede volver a publicarse.
+export function hiddenRedirects(entries) {
+  const published = new Set(publishedEntries(entries).map(item => item.slug))
+  return entries.filter(item => item.slug && !published.has(item.slug)).map(item => `/noticias/${item.slug} /noticias 302`)
+}

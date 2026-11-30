@@ -116,7 +116,7 @@ El flujo `.github/workflows/news-check.yml` ejecuta la verificación cada lunes 
 
 - Si la fuente cambia de dirección: actualizar `sourceUrl` y `verifiedAt`.
 - Si la fuente corrige su contenido: actualizar el resumen y `verifiedAt`.
-- Si la publicación oficial desaparece o queda sin efecto: retirar la entrada (`"publicado": false`). Su URL pasará a mostrar la página 404 del sitio.
+- Si la publicación oficial desaparece o queda sin efecto: retirar la entrada (`"publicado": false`). Su URL redirigirá a `/noticias`. No borrar el archivo: sin él no hay redirección, y Cloudflare podría seguir mostrando la página antigua hasta una semana.
 - No se cambia el `slug` de una entrada publicada: rompe los enlaces que otros hayan compartido.
 
 ## Fase futura (propuesta, no implementada)

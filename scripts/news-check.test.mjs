@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { publishedEntries, readEntries, slugFrom } from './news-data.mjs'
+import { hiddenRedirects, publishedEntries, readEntries, slugFrom } from './news-data.mjs'
 import { buildReport, checkData, classify, isValidHttpsUrl } from './news-check.mjs'
 
 const valid = {
@@ -147,4 +147,12 @@ test('el formulario del panel declara todos los campos y admite las noticias act
   const title = 'x'.repeat(fields.get('seoTitle').options.maxlength)
   assert.deepEqual(checkData([{ ...valid, seoTitle: title }], {}).errors, [])
   assert.equal(checkData([{ ...valid, seoTitle: title + 'x' }], {}).errors.length, 1)
+})
+
+test('una noticia oculta redirige a /noticias y nunca tapa una publicada', () => {
+  const entry = (slug, publicado) => ({ slug, publicado, type: 'recurso' })
+  assert.deepEqual(
+    hiddenRedirects([entry('visible', true), entry('oculta', false), entry('visible', false), entry('', false)]),
+    ['/noticias/oculta /noticias 302'],
+  )
 })

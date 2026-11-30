@@ -2,11 +2,13 @@
 // Para cada ruta indexable escribe un HTML con el contenido de la página ya dibujado
 // (React lo hidrata en el navegador) y su <title>, description, canonical, Open Graph y Twitter propios,
 // y genera dist/sitemap.xml a partir de las mismas rutas. Fuente: src/seo.js (vía src/entry-server.jsx).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { appendFileSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 // Todo sale del paquete compilado: las noticias solo se pueden cargar a través de Vite.
 import { absoluteUrl, allIndexablePaths, metaFor, NOT_FOUND, render as renderPage } from '../dist-server/entry-server.js'
+
+import { hiddenRedirects, readEntries } from './news-data.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -60,6 +62,10 @@ const notFound = withContent(render(NOT_FOUND, { canonical: absoluteUrl('/'), ro
   .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '')
   .replace(/\s*<meta property="og:url" content="[^"]*" \/>/, '')
 writeFileSync(join(dist, '404.html'), notFound)
+
+// Se añaden a las redirecciones fijas de public/_redirects, que Vite ya copió a dist/.
+const hidden = hiddenRedirects(readEntries())
+if (hidden.length) appendFileSync(join(dist, '_redirects'), `\n${hidden.join('\n')}\n`)
 
 const today = new Date().toISOString().slice(0, 10)
 const sitemap = [
