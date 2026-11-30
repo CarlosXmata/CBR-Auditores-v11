@@ -1,0 +1,17 @@
+{
+  "publicado": false,
+  "type": "noticia",
+  "title": "PRUEBA del panel «año ñ»: no es una noticia real",
+  "seoTitle": "PRUEBA: no es una noticia real",
+  "excerpt": "PRUEBA del panel. No es una noticia real.",
+  "seoDescription": "PRUEBA del panel. No es una noticia real.",
+  "summary": [
+    "PRUEBA del panel. Este párrafo no es información real."
+  ],
+  "relevance": "PRUEBA: este texto se escribe para comprobar el panel.",
+  "category": "Regulatorio",
+  "sourceName": "PRUEBA, no es una fuente real",
+  "sourceUrl": "https://example.com/prueba-del-panel",
+  "publishedAt": "2026-11-29",
+  "verifiedAt": "2026-11-29"
+}
