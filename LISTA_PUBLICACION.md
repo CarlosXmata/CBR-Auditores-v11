@@ -9,7 +9,7 @@ Cuando esta lista no sabe con certeza el nombre exacto de un botón o de un men�
 - El dominio `cbrauditores.com` está registrado y su DNS **sigue en Squarespace**. No se cambiaron los servidores de nombres y **DNSSEC sigue activado**.
 - `www` es un CNAME hacia `cbr-auditores-v11.pages.dev`. `cbrauditores.com` redirige a `www` con una redirección de dominio de Squarespace.
 - El dominio **tiene correo con Google**. Squarespace avisa de que Google Workspace administra el dominio y de que los cambios pueden afectar su funcionamiento.
-- El correo público de la web es info.cbrauditores@gmail.com, y a él llegan los mensajes del formulario.
+- El correo público de la web es info@cbrauditores.com, y a él llegan los mensajes del formulario. Antes de publicar este cambio, FormSubmit debe haber activado esa dirección (ver «Pendiente de comprobar»). Hasta entonces se usaba info.cbrauditores@gmail.com.
 - Cada cambio que llega a `main` en GitHub se publica en Cloudflare **y** en Vercel. Las demás ramas generan vistas previas. No enviar el formulario desde una copia de prueba: los mensajes llegan al correo real.
 - Proyecto de Cloudflare Pages: `cbr-auditores-v11`, comando `npm run build`, carpeta `dist` y `NODE_VERSION` = `24.11.0`. **No usar `22`: la compilación falla.**
 
@@ -35,14 +35,15 @@ Cuando esta lista no sabe con certeza el nombre exacto de un botón o de un men�
 - [x] CNAME `www` y redirección permanente (301) de `cbrauditores.com` conservando la ruta.
 - [x] Comprobado el 29/11/2026: las 12 páginas del sitemap responden 200; una dirección inventada responde 404 con la página propia; la antigua dirección de la Ley 30-26 redirige a `/noticias`; están las cabeceras de seguridad y la caché de `/assets`; `*.pages.dev` lleva `noindex` y `www` no. `http://` y `https://` sin `www` terminan en `https://www` tras dos saltos.
 - [x] Registros MX y SPF presentes y DKIM igual a la copia (DNS público, 29/11/2026). El envío y la recepción de correo del dominio se probaron después de conectar la web, antes de añadir el TXT de Search Console.
-- [x] El formulario entrega los mensajes en info.cbrauditores@gmail.com. Durante las pruebas, la web mostró error en envíos que sí llegaron (causa sin identificar). Desde el 29/11/2026 espera 30 s y, si no puede confirmar, avisa de que la solicitud quizá llegó y ofrece WhatsApp o correo.
+- [x] El formulario entregó los mensajes de prueba en info.cbrauditores@gmail.com, el correo anterior. Durante las pruebas, la web mostró error en envíos que sí llegaron (causa sin identificar). Desde el 29/11/2026 espera 30 s y, si no puede confirmar, avisa de que la solicitud quizá llegó y ofrece WhatsApp o correo.
 - [x] Las dos webs antiguas redirigen a la actual (29/11/2026): `cbr-consultores.vercel.app` conserva la ruta y `cbr-auditores-web.vercel.app` lleva a Inicio.
 
 ## Pendiente de comprobar
 
 - [ ] Probar en un teléfono con datos móviles: menú y botón de WhatsApp (debe abrir una conversación con +1 (849) 254-4460).
 - [ ] Formulario: confirmar que el mensaje llega como tabla con nombre, correo, teléfono, servicio y mensaje, y revisar también la carpeta de spam.
-- [ ] **Cambio de correo de destino (esperando la dirección nueva):** preguntar si cambia solo el destino del formulario o también el correo visible. Hoy `src/config/site.js` controla ambos. FormSubmit puede exigir activar la dirección nueva: probarla antes de publicar.
+- [ ] **Correo nuevo `info@cbrauditores.com` (recibido el 15/12/2026):** el 16/12 se envió a esa dirección la solicitud de activación de FormSubmit. Falta confirmar que llegó el correo y pulsar su enlace. Después: probar un envío real del formulario, publicar el cambio, cambiar el destinatario del aviso de fallos de Cloudflare y revisar dónde más aparece el correo anterior (Instagram, Perfil de Empresa en Google, Search Console).
+- [ ] Revisar durante unos días el correo anterior (`info.cbrauditores@gmail.com`), por si alguien escribe a esa dirección.
 
 ## 6. Darse a conocer
 

@@ -60,7 +60,7 @@ Lo que distingue a CBR, confirmado por el responsable del proyecto:
 - **Dominio oficial**: `cbrauditores.com`.
   - Registrado en Squarespace, donde **se queda el DNS** (decisión del 28/11/2026): `www` es un CNAME hacia Cloudflare Pages y no se cambiaron los servidores de nombres.
   - El correo del dominio está configurado en Google (MX, SPF y DKIM, 28/11/2026). Esos registros no se tocan. DNSSEC se mantiene activado.
-  - **Confirmado (20/11/2026)**: el correo público definitivo es `info.cbrauditores@gmail.com`, que también recibe el formulario (FormSubmit).
+  - **Confirmado (15/12/2026)**: el correo público es `info@cbrauditores.com`, que también recibe el formulario (FormSubmit). Antes se usaba `info.cbrauditores@gmail.com` (20/11/2026).
   - Dominio canónico: `www.cbrauditores.com`. El `sitemap.xml` y el HTML con metadatos de cada ruta se generan en cada build. `cbrauditores.com` llega a `www` mediante la redirección de dominio de Squarespace.
 - **Navegación principal aprobada**: Inicio, Servicios, Nosotros y Contacto.
   - No se modifica sin autorización.
@@ -77,7 +77,7 @@ Lo que distingue a CBR, confirmado por el responsable del proyecto:
 - **Contacto vigente**:
   - teléfono y WhatsApp: +1 (849) 254-4460;
   - Instagram: @cbrauditores;
-  - correo: `info.cbrauditores@gmail.com`.
+  - correo: `info@cbrauditores.com`.
 - **Idioma**: español de República Dominicana (`es-DO`).
 
 ## Brand Commitments

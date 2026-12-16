@@ -10,7 +10,7 @@ Estas funcionalidades quedan **fuera del alcance del lanzamiento**. No se implem
 | Reserva de consultas con Google Calendar | Futura, sin aprobar | Desde una página de reservas de Google (sin código) hasta funciones `/api` con la API de Calendar; requiere definir el titular del calendario, horarios y duración. |
 | Reservas hechas por el asistente | Futura, depende de las dos anteriores | Herramientas de disponibilidad y reserva validadas siempre en el servidor. |
 
-Requisitos previos comunes: aprobación de CBR, presupuesto, cuenta propietaria del servicio, correo público confirmado (info.cbrauditores@gmail.com; el dominio tiene correo en Google y habría que decidir qué dirección usar para enviar) y revisión del aviso de privacidad.
+Requisitos previos comunes: aprobación de CBR, presupuesto, cuenta propietaria del servicio, correo público confirmado (info@cbrauditores.com, del dominio, que usa el correo de Google) y revisión del aviso de privacidad.
 
 ## Vigente en el lanzamiento
 
